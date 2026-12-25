@@ -33,7 +33,7 @@ public abstract class LoggedMechanism implements Mechanism {
     /**
      * Mechanism-generic logging (current running commands etc)
      */
-    private final void logMechanism() {
+    private final void logMechanism() { // TODO: make this this.getRunningCommands() doesn't take too much time since it creates an ArrayList on each call (50 times per second * amount of mechanisms)
         activeCommandNames.clear();
 
         for (Command command : this.getRunningCommands()) {
