@@ -7,10 +7,11 @@ public class LoggedTalon extends LoggedMotor<TalonFX>{
     /**
      * a constructor for a talonfx-controlled logged motor
      * @param name the talonfx motor's name
+     * @param mechanismLogDirectory the directory of the motor's owning mechanism, when inside a LoggedMechanism, this is just getLogDirectory(). must end with a '/'
      * @param motor the talonfx motor's controller
      */
-    protected LoggedTalon(String name, TalonFX motor) {
-        super(name, motor);
+    protected LoggedTalon(String name, String mechanismLogDirectory, TalonFX motor) {
+        super(name, mechanismLogDirectory, motor);
     }
 
     @Override
@@ -25,6 +26,10 @@ public class LoggedTalon extends LoggedMotor<TalonFX>{
         );
         
         return logData;
+    }
+
+    public TalonFX getMotor() {
+        return motor;
     }
 
 }

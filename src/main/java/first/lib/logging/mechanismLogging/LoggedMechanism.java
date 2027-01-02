@@ -9,6 +9,7 @@ import org.wpilib.command3.Mechanism;
 import org.wpilib.command3.Scheduler;
 
 public abstract class LoggedMechanism implements Mechanism {
+    private static final String MECHANISM_LOG_DIR = "Logging/Mechanisms/";
     /** the mechanism's name */
     private final String mechanismName;
 
@@ -17,7 +18,7 @@ public abstract class LoggedMechanism implements Mechanism {
 
     /**
      * Constructor for the LoggedMechanism
-     * @param mechanismName The directory to do the logging to. Must end with a '/'
+     * @param mechanismName The name of the mechanism
      */
     public LoggedMechanism(String mechanismName) {
         this.mechanismName = mechanismName;
@@ -29,6 +30,10 @@ public abstract class LoggedMechanism implements Mechanism {
      * custom logging for mechanism-specific logic
      */
     protected abstract void customLog();
+
+    protected final String getLogDirectory() {
+        return MECHANISM_LOG_DIR + mechanismName + "/";
+    }
 
     /**
      * Mechanism-generic logging (current running commands etc)
@@ -42,8 +47,8 @@ public abstract class LoggedMechanism implements Mechanism {
         
         Command defaultCommand = this.getDefaultCommand();
 
-        Logger.recordOutput(mechanismName + "Default command", defaultCommand != null ? defaultCommand.name() : "No Default Command");
-        Logger.recordOutput(mechanismName + "Active commands", activeCommandNames.toArray(String[]::new));
+        Logger.recordOutput(getLogDirectory() + "Default command", defaultCommand != null ? defaultCommand.name() : "No Default Command");
+        Logger.recordOutput(getLogDirectory() + "Active commands", activeCommandNames.toArray(String[]::new));
     }
 
     /**

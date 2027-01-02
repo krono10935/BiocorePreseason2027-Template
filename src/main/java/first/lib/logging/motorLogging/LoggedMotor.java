@@ -10,23 +10,31 @@ import org.wpilib.math.geometry.Rotation2d;
  * @param <T> The motor type to log
  */
 public abstract class LoggedMotor<T> {
-
     /** the motor controller instance */
     protected final T motor;
 
     /** the motor's name */
-    protected final String motorName;
+    private final String motorName;
+
+    /** the parent mechanism's logging directory eg 'Logging/Mechanisms/Hood/' */
+    private final String mechanismLogDirectory;
 
     /**
      * the constructor for a generic logged motor
      * @param motorName the motor's name. eg: "Hood Motor"
+     * @param mechanismLogDirectory the directory of the motor's owning mechanism, when inside a LoggedMechanism, this is just getLogDirectory(). must end with a '/'
      * @param motor the motor controller's instance. eg: new TalonFX(1, canbus); i just realized you also need a canbus argument in systemcore
      */
-    protected LoggedMotor(String motorName, T motor) {
+    protected LoggedMotor(String motorName, String mechanismLogDirectory, T motor) {
         this.motor = motor;
+        this.mechanismLogDirectory = mechanismLogDirectory;
         this.motorName = motorName;
 
         Scheduler.getDefault().addPeriodic(this::log);
+    }
+
+    private String getMotorLogDir() {
+        return mechanismLogDirectory + "Motors/" + motorName + "/";
     }
 
     /**
@@ -34,12 +42,13 @@ public abstract class LoggedMotor<T> {
      * @param data the logged data
      */
     protected void logMotorData(MotorLogData data) {
-        Logger.recordOutput(motorName + "CanID", data.canID());
-        Logger.recordOutput(motorName + "Angle (after conversion)", Rotation2d.fromRotations(data.angle()));
-        Logger.recordOutput(motorName + "Speed (MPS, after conversion)", data.speedMPS());
-        Logger.recordOutput(motorName + "Temperature (Celsius)", data.temperatureCelsius());
-        Logger.recordOutput(motorName + "Voltage", data.voltage());
-        Logger.recordOutput(motorName + "Current", data.current());
+        String motorLogDir = getMotorLogDir();
+        Logger.recordOutput(motorLogDir + "CanID", data.canID());
+        Logger.recordOutput(motorLogDir + "Angle (after conversion)", Rotation2d.fromRotations(data.angle()));
+        Logger.recordOutput(motorLogDir + "Speed (MPS, after conversion)", data.speedMPS());
+        Logger.recordOutput(motorLogDir + "Temperature (Celsius)", data.temperatureCelsius());
+        Logger.recordOutput(motorLogDir + "Voltage", data.voltage());
+        Logger.recordOutput(motorLogDir + "Current", data.current());
     }
 
     /**
