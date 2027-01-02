@@ -45,7 +45,7 @@ public abstract class LoggedMotor<T> {
         String motorLogDir = getMotorLogDir();
         Logger.recordOutput(motorLogDir + "CanID", data.canID());
         Logger.recordOutput(motorLogDir + "Angle (after conversion)", Rotation2d.fromRotations(data.angle()));
-        Logger.recordOutput(motorLogDir + "Speed (MPS, after conversion)", data.speedMPS());
+        Logger.recordOutput(motorLogDir + "Speed (RPS, after conversion)", data.speedRPS());
         Logger.recordOutput(motorLogDir + "Temperature (Celsius)", data.temperatureCelsius());
         Logger.recordOutput(motorLogDir + "Voltage", data.voltage());
         Logger.recordOutput(motorLogDir + "Current", data.current());
@@ -68,7 +68,7 @@ public abstract class LoggedMotor<T> {
      * A record for describing a motor
      * @param canID the motor's CAN id
      * @param angle the motor's angle
-     * @param speedMPS the motor's speed in meters per second
+     * @param speedRPS the motor's speed in rotations per second
      * @param temperatureCelsius the motor's temperature in Celsius
      * @param voltage the motor's voltage
      * @param current the motor's flowing current
@@ -76,7 +76,7 @@ public abstract class LoggedMotor<T> {
     protected record MotorLogData(
         int canID,        
         double angle,
-        double speedMPS,
+        double speedRPS,
         double temperatureCelsius,
         double voltage,
         double current

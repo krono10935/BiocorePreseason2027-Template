@@ -21,8 +21,8 @@ public class LoggedTalon extends LoggedMotor<TalonFX>{
             motor.getPosition().getValueAsDouble(),
             motor.getVelocity().getValueAsDouble(),
             motor.getDeviceTemp().getValueAsDouble(),
-            motor.getSupplyVoltage().getValueAsDouble(),
-            motor.getSupplyCurrent().getValueAsDouble()
+            motor.getMotorVoltage().getValueAsDouble(),
+            motor.getStatorCurrent().getValueAsDouble()
         );
         
         return logData;
